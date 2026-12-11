@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c2185b">
+<meta name="robots" content="noindex">
+<title>기미 기록 테스트</title>
+<style>
+:root{--pink:#c2185b;--pink2:#fce4ec;--gray:#f4f4f6;--text:#222;--sub:#666}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#fff;color:var(--text);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+body{max-width:520px;margin:0 auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+h1{font-size:21px;margin:8px 0 4px}h2{font-size:17px;margin:14px 0 6px}
+p{font-size:14.5px;line-height:1.6;margin:6px 0}
+.sub{color:var(--sub);font-size:13px}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--pink);color:#fff;font-size:16px;font-weight:700;margin-top:10px;cursor:pointer;text-align:center}
+.btn.ghost{background:#fff;color:var(--pink);border:1.5px solid var(--pink)}
+.btn.gray{background:#eee;color:#444}
+.btn:disabled{background:#ccc}
+.card{background:var(--gray);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px;line-height:1.55}
+.disc{font-size:12px;color:#6b5a00;background:#fff8e1;border:1px solid #ffe08a;padding:9px 11px;border-radius:9px;margin:10px 0;line-height:1.5}
+.warn{font-size:13px;color:#8a1c1c;background:#fdecea;border:1px solid #f5c2c0;padding:9px 11px;border-radius:9px;margin:8px 0;line-height:1.5}
+.ok{font-size:13px;color:#1b5e20;background:#e8f5e9;border:1px solid #c8e6c9;padding:9px 11px;border-radius:9px;margin:8px 0}
+.view{display:none}.view.on{display:block}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#888;min-height:28px}
+.back{color:#555;cursor:pointer;padding:4px 0}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.stat div{background:var(--gray);border-radius:10px;padding:10px 4px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--pink)}.stat span{font-size:11.5px;color:var(--sub)}
+.imgbox{position:relative;width:100%;border-radius:14px;overflow:hidden;background:#111}
+.imgbox img,.imgbox canvas{display:block;width:100%;height:auto}
+.tog{display:flex;gap:6px;margin:8px 0}.tog button{flex:1;padding:9px;border-radius:9px;border:1px solid #ddd;background:#fff;font-size:13.5px}
+.tog button.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+td,th{padding:7px 4px;border-bottom:1px solid #eee;text-align:right}td:first-child,th:first-child{text-align:left}
+th{color:#888;font-weight:500;font-size:12px}
+.rec{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #eee;border-radius:12px;margin:8px 0;cursor:pointer}
+.rec img{width:58px;height:72px;object-fit:cover;border-radius:8px;background:#eee}
+.rec .m{flex:1;font-size:13.5px;line-height:1.5}.rec b{color:var(--pink)}
+.loader{width:52px;height:52px;border:6px solid #eee;border-top-color:var(--pink);border-radius:50%;animation:spin 1s linear infinite;margin:40px auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cmpwrap{position:relative;width:100%;border-radius:14px;overflow:hidden;background:#111;touch-action:none}
+.cmpwrap img{display:block;width:100%;height:auto}
+.cmpwrap .after{position:absolute;inset:0;overflow:hidden}
+.cmpwrap .after img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.cmpwrap .line{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 4px rgba(0,0,0,.6);pointer-events:none}
+.lab{position:absolute;top:8px;font-size:11.5px;color:#fff;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:7px}
+select{width:100%;padding:10px;border-radius:10px;border:1px solid #ccc;font-size:14px;background:#fff}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:10px 0;line-height:1.5}.chk input{margin-top:4px;width:18px;height:18px}
+.up{color:#c62828}.down{color:#2e7d32}
+.small{font-size:12px;color:#888;line-height:1.5}
+.ver{font-size:11px;color:#bbb;text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+
+<!-- 처음 동의 -->
+<section class="view" id="v-consent">
+  <h1>기미 기록 (테스트판)</h1>
+  <p class="sub">스팟멜트 기미 기록 앱 테스트 버전이에요.</p>
+  <div class="card">
+    <b>1</b> 얼굴 정면 사진을 찍거나 골라요<br>
+    <b>2</b> 폰 안에서 이마와 양 볼의 색소(기미·잡티) 부위를 찾아 표시해요<br>
+    <b>3</b> 기록이 쌓이면 처음과 지금을 나란히 비교해요
+  </div>
+  <div class="ok">사진은 <b>서버로 보내지 않아요.</b> 분석과 저장 모두 이 폰 브라우저 안에서만 해요. 다른 사람은 볼 수 없어요.</div>
+  <div class="disc">미용 관리를 위한 피부 상태 기록 도구예요. 질병을 진단하거나 치료 효과를 판정하지 않아요. 숫자는 같은 조명·같은 각도로 찍었을 때 내 기록끼리 비교하는 참고값이에요.</div>
+  <label class="chk"><input type="checkbox" id="agree"> <span>위 내용을 확인했고, 이 폰에 내 얼굴 사진과 분석 결과를 저장하는 데 동의해요.</span></label>
+  <button class="btn" id="btn-agree" disabled>시작하기</button>
+</section>
+
+<!-- 홈 -->
+<section class="view" id="v-home">
+  <h1>기미 기록</h1>
+  <p class="sub" id="home-sub">아직 기록이 없어요. 첫 사진을 찍어 보세요.</p>
+  <div id="model-state" class="small"></div>
+  <button class="btn" id="btn-cam">📷 지금 사진 찍기</button>
+  <button class="btn ghost" id="btn-gal">🖼️ 앨범에서 고르기</button>
+  <input type="file" id="f-cam" accept="image/*" capture="user" hidden>
+  <input type="file" id="f-gal" accept="image/*" hidden>
+  <div class="card small" style="margin-top:14px">
+    <b>잘 찍는 법</b><br>
+    · 창가 같은 밝은 곳, 빛이 얼굴 정면에서 오게<br>
+    · 안경 벗고, 앞머리는 넘기고, 화장 없이<br>
+    · 얼굴이 화면 가운데 크게 나오게 정면으로<br>
+    · 다음에도 <b>같은 장소·같은 시간대</b>에 찍어야 비교가 정확해요
+  </div>
+  <button class="btn gray" id="btn-cmp" style="display:none">🔍 처음과 지금 비교하기</button>
+  <h2 id="list-h" style="display:none">내 기록</h2>
+  <div id="list"></div>
+  <p class="ver">테스트판 v1 · 2026-12-11</p>
+</section>
+
+<!-- 분석 중 -->
+<section class="view" id="v-busy">
+  <div class="loader"></div>
+  <p style="text-align:center" id="busy-msg">얼굴을 찾고 있어요…</p>
+  <p class="small" style="text-align:center">처음 한 번은 분석 도구를 받느라 10~20초 걸릴 수 있어요</p>
+</section>
+
+<!-- 결과 -->
+<section class="view" id="v-result">
+  <div class="top"><span class="back" data-go="home">← 처음으로</span><span id="r-date"></span></div>
+  <h1>분석 결과</h1>
+  <div id="r-warn"></div>
+  <div class="tog"><button class="on" data-r="ov">색소 표시</button><button data-r="org">원본</button><button data-r="zone">분석 영역</button></div>
+  <div class="imgbox"><img id="r-img" alt="분석 사진"></div>
+  <div class="stat">
+    <div><b id="r-score">-</b><span>맑음 점수</span></div>
+    <div><b id="r-area">-</b><span>색소 면적</span></div>
+    <div><b id="r-cnt">-</b><span>색소 점 개수</span></div>
+  </div>
+  <table id="r-table"></table>
+  <div class="disc">분홍색으로 칠한 곳이 주변 피부보다 어두운 색소 부위예요. 조명, 그림자, 화장, 각도에 따라 달라질 수 있어요. 같은 조건으로 찍은 내 기록끼리 비교할 때 의미가 있어요.</div>
+  <div id="r-actions"></div>
+</section>
+
+<!-- 비교 -->
+<section class="view" id="v-cmp">
+  <div class="top"><span class="back" data-go="home">← 처음으로</span></div>
+  <h1>처음과 지금 비교</h1>
+  <div class="row"><div><span class="small">이전</span><select id="c-a"></select></div><div><span class="small">이후</span><select id="c-b"></select></div></div>
+  <div class="tog"><button class="on" data-c="ov">색소 표시</button><button data-c="org">원본</button></div>
+  <div class="cmpwrap" id="c-wrap">
+    <img id="c-imgA" alt="이전">
+    <div class="after" id="c-after"><img id="c-imgB" alt="이후"></div>
+    <div class="line" id="c-line"></div>
+    <span class="lab" style="left:8px">이전</span><span class="lab" style="right:8px">이후</span>
+  </div>
+  <p class="small">사진 위를 좌우로 밀면 이전·이후가 바뀌어요.</p>
+  <table id="c-table"></table>
+  <div id="c-note"></div>
+</section>
+
+<script type="module">
+const VISION = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+const MODEL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+const $ = s => document.querySelector(s);
+
+/* ---------- 화면 전환 ---------- */
+function show(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));window.scrollTo(0,0)}
+document.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>{show(e.dataset.go);renderHome()});
+
+/* ---------- 저장소 (IndexedDB, 이 폰 안) ---------- */
+const db = await new Promise((ok,no)=>{const r=indexedDB.open('gimi-log',1);r.onupgradeneeded=()=>r.result.createObjectStore('rec',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=(m)=>db.transaction('rec',m).objectStore('rec');
+const allRecs=()=>new Promise(ok=>{const q=tx('readonly').getAll();q.onsuccess=()=>ok(q.result.sort((a,b)=>a.t-b.t))});
+const putRec=r=>new Promise(ok=>{const q=tx('readwrite').put(r);q.onsuccess=ok});
+const delRec=id=>new Promise(ok=>{const q=tx('readwrite').delete(id);q.onsuccess=ok});
+
+/* ---------- 얼굴 찾기 도구 (처음 한 번 받음) ---------- */
+let landmarker=null, loading=null;
+function loadModel(){
+  if(loading) return loading;
+  $('#model-state').textContent='분석 도구 준비 중…';
+  loading=(async()=>{
+    const {FaceLandmarker,FilesetResolver}=await import(VISION+'/vision_bundle.mjs');
+    const fs=await FilesetResolver.forVisionTasks(VISION+'/wasm');
+    for(const delegate of ['GPU','CPU']){
+      try{landmarker=await FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate},runningMode:'IMAGE',numFaces:1});break}catch(e){console.warn(delegate,e)}
+    }
+    if(!landmarker) throw new Error('model');
+    $('#model-state').textContent='';
+    return landmarker;
+  })().catch(e=>{loading=null;$('#model-state').textContent='분석 도구를 받지 못했어요. 인터넷 연결을 확인해 주세요.';throw e});
+  return loading;
+}
+
+/* ---------- 얼굴 부위 (MediaPipe 478점 번호) ---------- */
+const OVAL=[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109];
+const EYE_L=[33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246];
+const EYE_R=[263,249,390,373,374,380,381,382,362,398,384,385,386,387,388,466];
+const BROW_L=[70,63,105,66,107,55,65,52,53,46];
+const BROW_R=[300,293,334,296,336,285,295,282,283,276];
+const LIPS=[61,146,91,181,84,17,314,405,321,375,291,409,270,269,267,0,37,39,40,185];
+const NOSE_LOW=[98,97,2,326,327,294,278,344,440,275,4,45,220,115,48,64]; // 콧방울·콧구멍 그림자
+const ZONES=[
+  {key:'forehead',name:'이마',top:[54,103,67,109,10,338,297,332,284],bot:[70,63,105,66,107,336,296,334,293,300]},
+  {key:'cheekL',name:'볼 (사진 왼쪽)',pts:[116,117,118,119,100,36,203,206,216,207,213,147,123,50,205,187]},
+  {key:'cheekR',name:'볼 (사진 오른쪽)',pts:[345,346,347,348,329,266,423,426,436,427,433,376,352,280,425,411]},
+];
+
+function hull(P){P=P.slice().sort((a,b)=>a.x-b.x||a.y-b.y);const cr=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x);const lo=[],up=[];
+  for(const p of P){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
+  for(const p of P.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
+  return lo.slice(0,-1).concat(up.slice(0,-1))}
+function poly(ctx,pts){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath()}
+
+/* ---------- 분석 ---------- */
+const loadImg=file=>new Promise((ok,no)=>{const u=URL.createObjectURL(file);const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+
+async function analyze(file){
+  const img=await loadImg(file);
+  // 1) 크기 줄여 얼굴 찾기
+  let s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+  const c0=document.createElement('canvas');c0.width=Math.round(img.naturalWidth*s);c0.height=Math.round(img.naturalHeight*s);
+  c0.getContext('2d').drawImage(img,0,0,c0.width,c0.height);
+  $('#busy-msg').textContent='얼굴을 찾고 있어요…';
+  const lmk=await loadModel();
+  const det=lmk.detect(c0);
+  if(!det.faceLandmarks||!det.faceLandmarks.length) throw new Error('noface');
+  let L=det.faceLandmarks[0].map(p=>({x:p.x*c0.width,y:p.y*c0.height}));
+  // 2) 얼굴 기준으로 잘라 크기 맞추기 (얼굴 폭 520px)
+  const ov=OVAL.map(i=>L[i]);const xs=ov.map(p=>p.x),ys=ov.map(p=>p.y);
+  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const fw=x1-x0, fh=y1-y0;
+  if(fw<120) throw new Error('small');
+  const pad=0.12;x0-=fw*pad;x1+=fw*pad;y0-=fh*pad;y1+=fh*pad*.6;
+  const k=520/fw, W=Math.round((x1-x0)*k), H=Math.round((y1-y0)*k);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});
+  g.drawImage(c0,x0,y0,x1-x0,y1-y0,0,0,W,H);
+  L=L.map(p=>({x:(p.x-x0)*k,y:(p.y-y0)*k}));
+  $('#busy-msg').textContent='색소 부위를 찾고 있어요…';
+  await new Promise(r=>setTimeout(r,30));
+  const px=g.getImageData(0,0,W,H).data, N=W*H;
+
+  // 3) 부위 마스크: 이마·양 볼(숫자 내는 곳) + 얼굴 전체 피부(주변 비교 기준), 눈·눈썹·입·콧방울은 넉넉히 빼기
+  const mc=document.createElement('canvas');mc.width=W;mc.height=H;const m=mc.getContext('2d',{willReadFrequently:true});
+  const zoneId=new Uint8Array(N), face=new Uint8Array(N); const zonePolys=[];
+  const ctr=L[9];
+  const cutParts=()=>{m.globalCompositeOperation='destination-out';m.lineJoin='round';
+    for(const ex of [EYE_L,EYE_R,BROW_L,BROW_R,LIPS,NOSE_LOW]){m.lineWidth=520*((ex===BROW_L||ex===BROW_R)?0.08:0.05);poly(m,hull(ex.map(i=>L[i])));m.fill();m.stroke()}
+    m.globalCompositeOperation='source-over'};
+  ZONES.forEach((z,zi)=>{
+    let pts;
+    if(z.top){pts=z.top.map(i=>({x:ctr.x+(L[i].x-ctr.x)*0.82,y:ctr.y+(L[i].y-ctr.y)*0.82})).concat(z.bot.map(i=>({x:L[i].x,y:L[i].y-520*0.06})));}
+    else pts=z.pts.map(i=>L[i]);
+    const hp=hull(pts);zonePolys.push(hp);
+    m.clearRect(0,0,W,H);m.fillStyle='#fff';poly(m,hp);m.fill();cutParts();
+    const a=m.getImageData(0,0,W,H).data;
+    for(let i=0;i<N;i++) if(a[i*4+3]>128&&!zoneId[i]) zoneId[i]=zi+1;
+  });
+  {m.clearRect(0,0,W,H);m.fillStyle='#fff';
+   poly(m,OVAL.map(i=>({x:ctr.x+(L[i].x-ctr.x)*0.9,y:ctr.y+(L[i].y-ctr.y)*0.9})));m.fill();cutParts();
+   const a=m.getImageData(0,0,W,H).data;for(let i=0;i<N;i++) face[i]=a[i*4+3]>128?1:0}
+
+  // 4) 밝기·피부색·멜라닌 비율
+  //    멜라닌은 파란빛을 많이 먹어 초록/파랑 비율이 커짐 → 밝기와 따로 봐서 그림자에 덜 속음
+  const Y=new Float32Array(N), M=new Float32Array(N), skin=new Uint8Array(N);
+  for(let i=0;i<N;i++){const r=px[i*4],gg=px[i*4+1],b=px[i*4+2];const y=.299*r+.587*gg+.114*b;Y[i]=y;
+    M[i]=Math.log(gg+1)-Math.log(b+1);
+    const cr=128+.5*r-.4187*gg-.0813*b, cb=128-.1687*r-.3313*gg+.5*b;
+    skin[i]=(y>45&&cr>=128&&cr<=180&&cb>=70&&cb<=135&&r>b)?1:0}
+  const IW=W+1;
+  // 가중치 w인 픽셀만으로 rad 반경 평균 (적분 영상)
+  function boxMean(V,w,rad,minc){const S=new Float64Array(IW*(H+1)),C=new Float64Array(IW*(H+1)),out=new Float32Array(N).fill(NaN);
+    for(let y=0;y<H;y++){let rs=0,rc=0;for(let x=0;x<W;x++){const i=y*W+x;const k=w[i];rs+=V[i]*k;rc+=k;S[(y+1)*IW+x+1]=S[y*IW+x+1]+rs;C[(y+1)*IW+x+1]=C[y*IW+x+1]+rc}}
+    for(let y=0;y<H;y++){const ya=Math.max(0,y-rad),yb=Math.min(H,y+rad+1);for(let x=0;x<W;x++){const i=y*W+x;if(!zoneId[i]||!skin[i])continue;
+      const xa=Math.max(0,x-rad),xb=Math.min(W,x+rad+1);const c=C[yb*IW+xb]-C[ya*IW+xb]-C[yb*IW+xa]+C[ya*IW+xa];
+      if(c>=minc) out[i]=(S[yb*IW+xb]-S[ya*IW+xb]-S[yb*IW+xa]+S[ya*IW+xa])/c}}
+    return out}
+  const fw0=new Uint8Array(N);for(let i=0;i<N;i++) fw0[i]=(face[i]||zoneId[i])&&skin[i]?1:0;
+  const zs0=[];for(let i=0;i<N;i++) if(zoneId[i]&&skin[i]) zs0.push(i);
+  if(zs0.length<5000) throw new Error('zone');
+  const lowTail=(arr)=>{const s=Float32Array.from(arr).sort();const q=p=>s[Math.min(s.length-1,Math.round(s.length*p))];return {med:q(.5),sig:Math.max(1e-6,(q(.5)-q(.1))/1.2816)}};
+
+  // 5-a) 작은 점(잡티·주근깨): 반경 얼굴 폭 4.5% 안 주변 피부보다 어두운 곳
+  const Ys=boxMean(Y,fw0,1,1), Ms=boxMean(M,fw0,3,5);
+  const bgS=boxMean(Y,fw0,Math.round(520*0.045),20);
+  const diff=new Float32Array(N);for(const i of zs0) diff[i]=isNaN(bgS[i])?0:bgS[i]-Ys[i];
+  const dS=lowTail(zs0.map(i=>diff[i]));const T=Math.max(6,dS.med+3.2*dS.sig);
+  // 5-b) 넓은 기미: 반경 얼굴 폭 16% 얼굴 전체 피부와 비교, 1차로 잡힌 색소는 빼고 기준 다시 재기(2회)
+  const rL=Math.round(520*0.16);let wL=fw0.slice(), dY=new Float32Array(N), dM=new Float32Array(N), TM=0.04, TY=6, flag=new Uint8Array(N);
+  for(let it=0;it<3;it++){
+    const bY=boxMean(Y,wL,rL,200), bM=boxMean(M,wL,rL,200);
+    for(const i of zs0){dY[i]=isNaN(bY[i])?0:bY[i]-Ys[i];dM[i]=isNaN(bM[i])?0:Ms[i]-bM[i]}
+    const sM=lowTail(zs0.map(i=>dM[i])), sY=lowTail(zs0.map(i=>dY[i]));
+    TM=Math.min(0.06,Math.max(0.04,sM.med+2*sM.sig));TY=Math.max(6,sY.med+3*sY.sig);
+    flag.fill(0);for(const i of zs0) if(dM[i]>TM||(dY[i]>TY&&dM[i]>TM*0.4)) flag[i]=1;
+    if(it<2){wL=fw0.slice();for(const i of zs0) if(flag[i]) wL[i]=0}
+  }
+  const spot=new Uint8Array(N), pig=new Float32Array(N);
+  for(const i of zs0){const a=diff[i]>T&&diff[i]<Y[i]*0.9;
+    if(a||flag[i]){spot[i]=1;pig[i]=Math.max(0,diff[i],dY[i])+Math.max(0,dM[i]*100)}}
+  // 6) 점 덩어리로 묶고 너무 작은 것·가는 줄(잔털·주름)은 빼기
+  const lab=new Int32Array(N);let nl=0;const comps=[];const st=new Int32Array(N);
+  for(let i=0;i<N;i++){if(!spot[i]||lab[i])continue;nl++;let sp=0,area=0,mx0=W,mx1=0,my0=H,my1=0,sumd=0;st[sp++]=i;lab[i]=nl;
+    while(sp){const j=st[--sp];area++;sumd+=pig[j];const x=j%W,y=(j/W)|0;if(x<mx0)mx0=x;if(x>mx1)mx1=x;if(y<my0)my0=y;if(y>my1)my1=y;
+      for(const n of [j-1,j+1,j-W,j+W]){if(n<0||n>=N)continue;if((n===j-1&&x===0)||(n===j+1&&x===W-1))continue;if(spot[n]&&!lab[n]){lab[n]=nl;st[sp++]=n}}}
+    const bw=mx1-mx0+1,bh=my1-my0+1,fill=area/(bw*bh),asp=Math.max(bw,bh)/Math.min(bw,bh);
+    comps[nl]={area,keep:area>=12&&!(asp>3.2&&!(fill>.55&&area>300))&&!(Math.max(bw,bh)>14&&area/Math.max(bw,bh)<4.5),z:zoneId[i],d:sumd/area}}
+  const keep=new Uint8Array(N);
+  const zs=ZONES.map(()=>({area:0,spot:0,cnt:0,dsum:0,ysum:0}));
+  for(let i=0;i<N;i++){const z=zoneId[i];if(!z||!skin[i])continue;const Z=zs[z-1];Z.area++;Z.ysum+=Y[i];
+    if(lab[i]&&comps[lab[i]].keep){keep[i]=1;Z.spot++;Z.dsum+=pig[i]}}
+  comps.forEach(cp=>{if(cp&&cp.keep)zs[cp.z-1].cnt++});
+
+  // 7) 숫자
+  const tot=zs.reduce((a,z)=>({area:a.area+z.area,spot:a.spot+z.spot,cnt:a.cnt+z.cnt,dsum:a.dsum+z.dsum}),{area:0,spot:0,cnt:0,dsum:0});
+  const pct=v=>v.area?v.spot/v.area*100:0;
+  const areaPct=pct(tot), dark=tot.spot?tot.dsum/tot.spot:0;
+  const score=Math.round(100*Math.exp(-areaPct/9)*Math.exp(-Math.max(0,dark-15)/80));
+  // 조명 점검
+  const warns=[];const mean=zs.map(z=>z.area?z.ysum/z.area:0);const avgY=(mean[0]+mean[1]+mean[2])/3;
+  if(avgY<95) warns.push('사진이 어두워요. 더 밝은 곳에서 찍으면 정확해져요.');
+  if(avgY>215) warns.push('빛이 너무 세서 피부가 하얗게 날아갔어요. 직사광선을 피해 주세요.');
+  if(mean[1]&&mean[2]&&Math.abs(mean[1]-mean[2])/Math.max(mean[1],mean[2])>0.14) warns.push('얼굴 한쪽에 그림자가 졌어요. 빛이 정면에서 오게 찍어 주세요.');
+  const yaw=(L[1].x-L[234].x)/((L[454].x-L[234].x)||1);
+  if(yaw<0.33||yaw>0.67) warns.push('얼굴이 옆으로 돌아갔어요. 정면을 보고 찍어 주세요.');
+  if(zs.some(z=>z.area<3000)) warns.push('분석할 피부가 적게 잡혔어요. 앞머리를 넘기고 얼굴을 크게 찍어 주세요.');
+
+  // 8) 그림 3장: 원본·색소 표시·분석 영역
+  const orig=c.toDataURL('image/jpeg',.86);
+  const oi=g.getImageData(0,0,W,H);const od=oi.data;
+  for(let i=0;i<N;i++) if(keep[i]){od[i*4]=Math.round(od[i*4]*.35+236*.65);od[i*4+1]=Math.round(od[i*4+1]*.35+30*.65);od[i*4+2]=Math.round(od[i*4+2]*.35+120*.65)}
+  g.putImageData(oi,0,0);const ovl=c.toDataURL('image/jpeg',.86);
+  g.drawImage(await loadImgUrl(orig),0,0);g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,0,W,H);
+  const zi=g.getImageData(0,0,W,H),zd=zi.data;
+  for(let i=0;i<N;i++) if(zoneId[i]&&skin[i]){zd[i*4]=px[i*4];zd[i*4+1]=px[i*4+1];zd[i*4+2]=px[i*4+2]}
+  g.putImageData(zi,0,0);g.strokeStyle='#fff';g.setLineDash([6,5]);g.lineWidth=2;zonePolys.forEach(p=>{poly(g,p);g.stroke()});
+  const zon=c.toDataURL('image/jpeg',.8);
+
+  if(window.__dbgOn){let s='';for(let i=0;i<N;i++)s+=String.fromCharCode(zoneId[i]+(face[i]?8:0)+(skin[i]?16:0)+(flag[i]?32:0));let s2='';for(let i=0;i<N;i++)s2+=String.fromCharCode(Math.max(0,Math.min(255,Math.round(128+dM[i]*600))));window.__dbg={W,H,z:btoa(s),dm:btoa(s2)}}
+  return {id:'r'+Date.now(),t:Date.now(),orig,ovl,zon,w:W,h:H,
+    score,areaPct:+areaPct.toFixed(2),cnt:tot.cnt,dark:+dark.toFixed(1),T:+T.toFixed(1),TM:+TM.toFixed(3),light:Math.round(avgY),warns,
+    zones:ZONES.map((z,i)=>({name:z.name,areaPct:+pct(zs[i]).toFixed(2),cnt:zs[i].cnt,dark:+(zs[i].spot?zs[i].dsum/zs[i].spot:0).toFixed(1)}))};
+}
+const loadImgUrl=u=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.src=u});
+
+/* ---------- 결과 화면 ---------- */
+const fmtD=t=>{const d=new Date(t);return `${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+let cur=null;
+function showResult(r,saved){
+  cur=r;$('#r-date').textContent=fmtD(r.t);
+  $('#r-warn').innerHTML=r.warns.length?r.warns.map(w=>`<div class="warn">⚠️ ${w}</div>`).join(''):'<div class="ok">촬영 조건 좋아요 ✓</div>';
+  setR('ov');
+  $('#r-score').textContent=r.score;$('#r-area').textContent=r.areaPct.toFixed(1)+'%';$('#r-cnt').textContent=r.cnt;
+  $('#r-table').innerHTML='<tr><th>부위</th><th>색소 면적</th><th>점 개수</th><th>진하기</th></tr>'+
+    r.zones.map(z=>`<tr><td>${z.name}</td><td>${z.areaPct.toFixed(1)}%</td><td>${z.cnt}</td><td>${z.dark.toFixed(1)}</td></tr>`).join('')+
+    `<tr><td><b>전체</b></td><td><b>${r.areaPct.toFixed(1)}%</b></td><td><b>${r.cnt}</b></td><td><b>${r.dark.toFixed(1)}</b></td></tr>`;
+  $('#r-actions').innerHTML=saved
+    ?'<button class="btn gray" id="r-del">이 기록 지우기</button>'
+    :'<button class="btn" id="r-save">이 결과 저장하기</button><button class="btn ghost" id="r-retake">다시 찍기</button>';
+  if(saved) $('#r-del').onclick=async()=>{if(confirm('이 기록을 지울까요?')){await delRec(r.id);show('home');renderHome()}};
+  else{$('#r-save').onclick=async()=>{await putRec(r);show('home');renderHome()};$('#r-retake').onclick=()=>{show('home');$('#f-cam').click()}}
+  show('result');
+}
+function setR(k){document.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',b.dataset.r===k));$('#r-img').src=k==='org'?cur.orig:k==='zone'?cur.zon:cur.ovl}
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>setR(b.dataset.r));
+
+/* ---------- 홈 ---------- */
+async function renderHome(){
+  const rs=await allRecs();
+  $('#home-sub').textContent=rs.length?`기록 ${rs.length}개 · 첫 기록 ${fmtD(rs[0].t)}`:'아직 기록이 없어요. 첫 사진을 찍어 보세요.';
+  $('#list-h').style.display=rs.length?'':'none';$('#btn-cmp').style.display=rs.length>=2?'':'none';
+  const first=rs[0];
+  $('#list').innerHTML=rs.slice().reverse().map(r=>{const day=first?Math.round((r.t-first.t)/864e5):0;
+    return `<div class="rec" data-id="${r.id}"><img src="${r.ovl}" alt=""><div class="m">${fmtD(r.t)} <span class="small">${day?day+'일째':'첫 기록'}</span><br>맑음 <b>${r.score}</b> · 면적 ${r.areaPct.toFixed(1)}% · 점 ${r.cnt}개${r.warns.length?' <span class="small">⚠️조건</span>':''}</div></div>`}).join('');
+  document.querySelectorAll('.rec').forEach(e=>e.onclick=()=>showResult(rs.find(r=>r.id===e.dataset.id),true));
+}
+
+/* ---------- 사진 받기 ---------- */
+async function onFile(e){
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  show('busy');
+  try{showResult(await analyze(f),false)}
+  catch(err){console.error(err);show('home');
+    const m={noface:'얼굴을 찾지 못했어요. 얼굴 정면이 크게 나온 사진으로 다시 해 주세요.',small:'얼굴이 너무 작게 나왔어요. 더 가까이서 찍어 주세요.',zone:'분석할 피부가 잘 안 잡혔어요. 밝은 곳에서 정면으로 다시 찍어 주세요.',model:'분석 도구를 받지 못했어요. 인터넷 연결을 확인해 주세요.'}[err.message];
+    alert(m||('분석 중 문제가 생겼어요: '+err.message))}
+}
+$('#btn-cam').onclick=()=>$('#f-cam').click();$('#btn-gal').onclick=()=>$('#f-gal').click();
+$('#f-cam').onchange=onFile;$('#f-gal').onchange=onFile;
+
+/* ---------- 비교 ---------- */
+let cmpMode='ov',recsC=[];
+async function openCmp(){
+  recsC=await allRecs();const opt=recsC.map((r,i)=>`<option value="${i}">${fmtD(r.t)} (맑음 ${r.score})</option>`).join('');
+  $('#c-a').innerHTML=opt;$('#c-b').innerHTML=opt;$('#c-a').value=0;$('#c-b').value=recsC.length-1;renderCmp();show('cmp');
+}
+function renderCmp(){
+  const a=recsC[+$('#c-a').value],b=recsC[+$('#c-b').value];
+  $('#c-imgA').src=cmpMode==='ov'?a.ovl:a.orig;$('#c-imgB').src=cmpMode==='ov'?b.ovl:b.orig;setSplit(.5);
+  const d=(x,y,dec=1,low=true)=>{const v=y-x;if(Math.abs(v)<Math.pow(10,-dec))return '<span class="small">변화 없음</span>';const good=low?v<0:v>0;return `<span class="${good?'down':'up'}">${v>0?'+':''}${v.toFixed(dec)}</span>`};
+  let rows='<tr><th>항목</th><th>이전</th><th>이후</th><th>변화</th></tr>'+
+    `<tr><td>맑음 점수</td><td>${a.score}</td><td>${b.score}</td><td>${d(a.score,b.score,0,false)}</td></tr>`+
+    `<tr><td>색소 면적</td><td>${a.areaPct.toFixed(1)}%</td><td>${b.areaPct.toFixed(1)}%</td><td>${d(a.areaPct,b.areaPct)}</td></tr>`+
+    `<tr><td>점 개수</td><td>${a.cnt}</td><td>${b.cnt}</td><td>${d(a.cnt,b.cnt,0)}</td></tr>`+
+    `<tr><td>진하기</td><td>${a.dark.toFixed(1)}</td><td>${b.dark.toFixed(1)}</td><td>${d(a.dark,b.dark)}</td></tr>`;
+  a.zones.forEach((z,i)=>{rows+=`<tr><td class="small">${z.name} 면적</td><td>${z.areaPct.toFixed(1)}%</td><td>${b.zones[i].areaPct.toFixed(1)}%</td><td>${d(z.areaPct,b.zones[i].areaPct)}</td></tr>`});
+  $('#c-table').innerHTML=rows;
+  const lightGap=Math.abs(a.light-b.light);
+  $('#c-note').innerHTML=(lightGap>18?`<div class="warn">두 사진의 밝기 차이가 커요(${a.light} → ${b.light}). 조명이 달라서 숫자가 달라졌을 수 있어요.</div>`:'')+
+    ((a.warns.length||b.warns.length)?'<div class="warn">촬영 조건 경고가 있는 기록이 섞여 있어요. 참고만 해 주세요.</div>':'')+
+    `<div class="disc">${Math.round((b.t-a.t)/864e5)}일 사이 변화예요. 초록색은 줄어든 것, 빨간색은 늘어난 것이에요. 피부 상태를 기록한 참고값이고 효과를 판정하는 수치는 아니에요.</div>`;
+}
+function setSplit(f){const w=$('#c-wrap').clientWidth;$('#c-after').style.clipPath=`inset(0 0 0 ${f*100}%)`;$('#c-line').style.left=`calc(${f*100}% - 1px)`}
+const wrap=$('#c-wrap');let drag=false;
+const mv=e=>{const r=wrap.getBoundingClientRect();const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;setSplit(Math.min(1,Math.max(0,x/r.width)))};
+wrap.addEventListener('pointerdown',e=>{drag=true;wrap.setPointerCapture(e.pointerId);mv(e)});
+wrap.addEventListener('pointermove',e=>{if(drag)mv(e)});wrap.addEventListener('pointerup',()=>drag=false);
+$('#c-a').onchange=renderCmp;$('#c-b').onchange=renderCmp;$('#btn-cmp').onclick=openCmp;
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cmpMode=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));renderCmp()});
+
+/* ---------- 시작 ---------- */
+$('#agree').onchange=e=>$('#btn-agree').disabled=!e.target.checked;
+$('#btn-agree').onclick=()=>{localStorage.setItem('gimi-agree','1');show('home');renderHome();loadModel().catch(()=>{})};
+if(localStorage.getItem('gimi-agree')){show('home');renderHome();loadModel().catch(()=>{})}else show('consent');
+window.__analyze=analyze; // 자동 시험용
+</script>
+</body>
+</html>
